@@ -11,6 +11,7 @@ import Landing from "@/pages/Landing";
 import Dashboard from "@/pages/Dashboard";
 import ProjectDetails from "@/pages/ProjectDetails";
 import ComponentEditor from "@/pages/ComponentEditor";
+import Reports from "@/pages/Reports";
 
 function ProtectedRoute({ component: Component, ...rest }: any) {
   const { user, isLoading } = useAuth();
@@ -49,6 +50,9 @@ function Router() {
       </Route>
       <Route path="/components/:id">
         {() => <ProtectedRoute component={ComponentEditor} />}
+      </Route>
+      <Route path="/reports">
+        {() => <ProtectedRoute component={Reports} />}
       </Route>
 
       <Route component={NotFound} />

@@ -20,7 +20,7 @@ export function CodeBlock({ code, language = "tsx", className }: CodeBlockProps)
   };
 
   return (
-    <div className={`relative group rounded-lg overflow-hidden border border-border bg-[#1e1e1e] ${className}`}>
+    <div className={`relative group rounded-lg border border-border bg-[#1e1e1e] ${className}`}>
       <div className="absolute right-2 top-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
         <Button 
           size="icon" 
@@ -31,21 +31,23 @@ export function CodeBlock({ code, language = "tsx", className }: CodeBlockProps)
           {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
         </Button>
       </div>
-      <SyntaxHighlighter
-        language={language}
-        style={vscDarkPlus}
-        customStyle={{
-          margin: 0,
-          padding: '1.5rem',
-          fontSize: '0.875rem',
-          lineHeight: '1.5',
-          fontFamily: 'var(--font-mono)',
-          background: 'transparent',
-        }}
-        wrapLines={true}
-      >
-        {code}
-      </SyntaxHighlighter>
+      <div className="overflow-auto max-h-[600px]">
+        <SyntaxHighlighter
+          language={language}
+          style={vscDarkPlus}
+          customStyle={{
+            margin: 0,
+            padding: '1.5rem',
+            fontSize: '0.875rem',
+            lineHeight: '1.5',
+            fontFamily: 'var(--font-mono)',
+            background: 'transparent',
+          }}
+          wrapLines={false}
+        >
+          {code}
+        </SyntaxHighlighter>
+      </div>
     </div>
   );
 }

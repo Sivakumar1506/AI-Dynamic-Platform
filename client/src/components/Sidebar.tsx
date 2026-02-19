@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
-import { LayoutDashboard, FolderKanban, LogOut, Settings, Sparkles } from "lucide-react";
+import { LayoutDashboard, FolderKanban, LogOut, Settings, Sparkles, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function Sidebar() {
@@ -16,7 +16,7 @@ export function Sidebar() {
           <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
             <Sparkles className="w-5 h-5 text-primary-foreground" />
           </div>
-          <h1 className="font-bold text-xl tracking-tight">DynamicUI</h1>
+          <h1 className="font-bold text-xl tracking-tight">Adra Dynamic UI</h1>
         </div>
       </div>
 
@@ -41,6 +41,17 @@ export function Sidebar() {
           `}>
             <FolderKanban className="w-5 h-5" />
             <span>Projects</span>
+          </div>
+        </Link>
+        <Link href="/reports" className="w-full">
+          <div className={`
+            flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer transition-colors
+            ${isActive('/reports') 
+              ? 'bg-primary/10 text-primary font-medium' 
+              : 'text-muted-foreground hover:bg-muted hover:text-foreground'}
+          `}>
+            <BarChart3 className="w-5 h-5" />
+            <span>Reports</span>
           </div>
         </Link>
       </div>
